@@ -3,14 +3,6 @@ set(STDGPU_INCLUDE_LOCAL_DIR "${CMAKE_CURRENT_LIST_DIR}/..")
 set(STDGPU_BUILD_INCLUDE_DIR "${CMAKE_CURRENT_BINARY_DIR}/include")
 set(STDGPU_BUILD_CMAKE_DIR "${CMAKE_CURRENT_BINARY_DIR}/cmake")
 
-# Setup dependencies
-find_package(thrust 1.13.1 REQUIRED MODULE)
-
-set(STDGPU_DEPENDENCIES_INIT "
-find_dependency(thrust 1.13.1 REQUIRED MODULE)
-")
-
-
 # Setup library options and config file
 if(CMAKE_BUILD_TYPE MATCHES "Release" OR CMAKE_BUILD_TYPE MATCHES "MinSizeRel")
     set(STDGPU_ENABLE_CONTRACT_CHECKS_DEFAULT OFF)
